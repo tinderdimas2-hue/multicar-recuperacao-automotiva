@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Multicar Recuperação Automotiva · Cartão Digital</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --amarelo-multicar: #FFCC00;
+      --amarelo-escuro: #E5B800;
+      --fundo-cinza: #1E1E1E;
+      --card-cinza: #2C2C2C;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      width: 100%;
+      background: #121212;
+    }
+
+    .card-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: transparent;
+    }
+
+    .card {
+      background: linear-gradient(to right, var(--fundo-cinza) 50%, var(--card-cinza) 50%);
+      border-radius: 0;
+      box-shadow: none;
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(2px);
+      width: 100%;
+    }
+
+    @media (min-width: 600px) {
+      .card {
+        border-radius: 32px;
+        margin: 16px 0;
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5);
+      }
+      .card-container {
+        padding: 16px;
+      }
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 35px 20px 25px;
+      width: 100%;
+      flex: 1;
+    }
+
+    .logo-circle {
+      width: 170px;
+      height: 170px;
+      background: #ffffff;
+      border-radius: 50%;
+      border: 5px solid var(--amarelo-multicar);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .name {
+      font-size: 32px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--amarelo-multicar);
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+      margin-bottom: 5px;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #f5f5f5;
+      margin-bottom: 28px;
+      text-align: center;
+      max-width: 90%;
+      line-height: 1.5;
+      background: rgba(255, 204, 0, 0.15);
+      border: 1px solid rgba(255, 204, 0, 0.3);
+      padding: 6px 16px;
+      border-radius: 50px;
+      backdrop-filter: blur(4px);
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      width: 100%;
+      max-width: 360px;
+      margin-bottom: 25px;
+    }
+
+    .button {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-radius: 60px;
+      padding: 14px 24px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      backdrop-filter: blur(4px);
+      color: white;
+    }
+
+    .button i {
+      font-size: 26px;
+      min-width: 34px;
+      text-align: center;
+      color: white;
+    }
+
+    .button.whatsapp { background: #25D366; }
+    .button.call { background: #34A853; } /* Botão de Ligar */
+    .button.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .button.location { background: #4285F4; }
+    .button.review { background: #F4B400; color: #1a1a1a; }
+    .button.review i { color: #1a1a1a; }
+    .button.agendamento { background: var(--amarelo-multicar); color: #1a1a1a; }
+    .button.agendamento i { color: #1a1a1a; }
+    .button.orcamento { background: #444444; }
+
+    .button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+      filter: brightness(1.1);
+    }
+
+    .services {
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 16px 18px;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 380px;
+      margin-top: 5px;
+      backdrop-filter: blur(4px);
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .services-title {
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 12px;
+      display: block;
+      border-bottom: 2px solid var(--amarelo-multicar);
+      padding-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--amarelo-multicar);
+    }
+
+    .services span {
+      display: inline-block;
+      margin: 3px 6px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 14px;
+      padding: 14px;
+      color: #cccccc;
+      background: rgba(0, 0, 0, 0.6);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .modal.active { opacity: 1; visibility: visible; }
+
+    .modal-content {
+      background: #2C2C2C;
+      border-radius: 30px;
+      width: 90%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      transform: scale(0.95);
+      transition: transform 0.3s ease;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+      color: #fff;
+    }
+
+    .modal.active .modal-content { transform: scale(1); }
+
+    .modal-header {
+      background: var(--amarelo-multicar);
+      padding: 20px 24px;
+      border-radius: 30px 30px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title { color: #1a1a1a; font-size: 22px; font-weight: 800; }
+    .close-btn {
+      background: none; border: none; color: #1a1a1a; font-size: 32px;
+      cursor: pointer;
+      transition: 0.2s; line-height: 1;
+    }
+    .close-btn:hover { transform: rotate(90deg); }
+
+    .modal-body { padding: 28px 24px; }
+    .form-group { margin-bottom: 22px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #ddd; text-align: left; }
+    .form-control {
+      width: 100%; padding: 14px 16px; border: 2px solid #444;
+      border-radius: 20px; font-size: 16px; transition: 0.2s; background: #1a1a1a; color: #fff;
+    }
+    .form-control:focus { border-color: var(--amarelo-multicar); outline: none; box-shadow: 0 0 0 4px rgba(255,204,0,0.15); background: #222; }
+
+    .form-row { display: flex; gap: 16px; }
+    .form-row .form-group { flex: 1; }
+
+    .submit-btn {
+      background: var(--amarelo-multicar); color: #1a1a1a; border: none;
+      padding: 18px 30px; font-size: 18px; border-radius: 50px; cursor: pointer;
+      transition: all 0.25s; width: 100%; font-weight: 800; margin-top: 10px;
+      box-shadow: 0 8px 18px rgba(255,204,0,0.2);
+    }
+    .submit-btn:hover { background: var(--amarelo-escuro); transform: scale(1.02); }
+
+    @media (max-width: 550px) {
+      .form-row { flex-direction: column; gap: 0; }
+      .content { padding: 25px 12px; }
+      .name { font-size: 26px; }
+      .logo-circle { width: 150px; height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <div class="card">
+      <div class="content">
+        <div class="logo-circle">
+          <img class="logo-img" src="https://lh3.googleusercontent.com/gpms-cs-s/AM4Q-U8Dv-P_u07EG-qvqogGPwo0ZJlpCHsxOexWo-rmJwlMv6qJEtvpR_Sn4MVbyKyQGK1n9vUF8Ti_LChHRsuLs0IQt31MSJj4tYY6wFY4IOUx9RG0KIo3kTqU4mBnm8IqSG9_7zP5u3Cc2hM0=s2048-k-no-v1" alt="Multicar Recuperação Automotiva">
+        </div>
+
+        <div class="name">MULTICAR<br>RECUPERAÇÃO AUTOMOTIVA</div>
+        <div class="subtitle">
+          <i class="fas fa-map-pin" style="margin-right: 6px; color: var(--amarelo-multicar);"></i> 
+          Atendimento especializado e de confiança
+        </div>
+
+        <div class="buttons">
+          <a class="button whatsapp" href="#" id="whatsappBtn">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+          <!-- Novo botão Ligar -->
+          <a class="button call" href="tel:+558391057887">
+            <i class="fas fa-phone-alt"></i> Ligar
+          </a>
+          <a class="button instagram" href="https://www.instagram.com/multicaroficina_?knvt=MWU5YXpxMDBrMWt2bw==" target="_blank">
+            <i class="fab fa-instagram"></i> @multicaroficina_
+          </a>
+          <a class="button location" href="https://maps.app.goo.gl/uSAzru74GuP5VKFS8" target="_blank">
+            <i class="fas fa-map-marker-alt"></i> Como Chegar
+          </a>
+          <a class="button review" href="https://search.google.com/local/writereview?placeid=ChIJ86z0OuXnrAcRYUee72khAno" target="_blank">
+            <i class="fas fa-star"></i> Avaliar no Google ⭐
+          </a>
+          <button class="button agendamento" id="agendamentoBtn">
+            <i class="fas fa-calendar-check"></i> Agendar serviço
+          </button>
+          <button class="button orcamento" id="orcamentoBtn">
+            <i class="fas fa-file-invoice-dollar"></i> Solicitar orçamento
+          </button>
+        </div>
+
+        <div class="services">
+          <span class="services-title">🚗 ESPECIALISTAS EM RECUPERAÇÃO</span>
+          <span>• Recuperação de veículos</span>
+          <span>• Funilaria e pintura</span>
+          <span>• Reparação de colisões</span>
+          <span>• Lanternagem</span>
+          <span>• Polimento e estética automotiva</span>
+          <span>• Serviços com garantia e qualidade</span>
+        </div>
+      </div>
+      <div class="footer">
+        <i class="far fa-clock"></i> Segunda a Sexta 8h–17h  |  Multicar Recuperação Automotiva © 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Agendamento -->
+  <div class="modal" id="agendamentoModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title"><i class="fas fa-calendar-alt"></i> Agendar horário</h2>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="agendamentoForm">
+          <div class="form-row">
+            <div class="form-group"><label>Nome</label><input type="text" id="nome" class="form-control" placeholder="Seu nome completo" required></div>
+            <div class="form-group"><label>Telefone</label><input type="text" id="telefone" class="form-control" placeholder="(83) 99105-7887" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Veículo</label><input type="text" id="veiculo" class="form-control" placeholder="Ex: Fiat Uno 2012" required></div>
+            <div class="form-group"><label>Placa</label><input type="text" id="placa" class="form-control" placeholder="ABC-1234" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Data</label><input type="date" id="data" class="form-control" required></div>
+            <div class="form-group"><label>Hora</label><input type="time" id="hora" class="form-control" required></div>
+          </div>
+          <div class="form-group">
+            <label>Serviço</label>
+            <select id="servicos" class="form-control" required>
+              <option value="">Selecione</option>
+              <option>Recuperação de veículos</option>
+              <option>Funilaria e pintura</option>
+              <option>Reparação de colisões</option>
+              <option>Lanternagem</option>
+              <option>Polimento e estética</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Observações</label><textarea id="observacoes" class="form-control" rows="3" placeholder="Detalhes adicionais"></textarea></div>
+          <button type="submit" class="submit-btn">Confirmar agendamento</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Orçamento -->
+  <div class="modal" id="orcamentoModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title"><i class="fas fa-calculator"></i> Orçamento rápido</h2>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="orcamentoForm">
+          <div class="form-row">
+            <div class="form-group"><label>Nome</label><input type="text" id="orcNome" class="form-control" placeholder="Nome" required></div>
+            <div class="form-group"><label>Telefone</label><input type="text" id="orcTelefone" class="form-control" placeholder="(83) 99105-7887" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Veículo</label><input type="text" id="orcVeiculo" class="form-control" placeholder="Ex: Fiat Uno 2012" required></div>
+            <div class="form-group"><label>Placa</label><input type="text" id="orcPlaca" class="form-control" placeholder="ABC-1234"></div>
+          </div>
+          <div class="form-group"><label>Descreva o serviço/peças</label><textarea id="problema" class="form-control" rows="4" placeholder="Ex: Recuperação de parachoque, pintura de capô..." required></textarea></div>
+          <button type="submit" class="submit-btn">Solicitar orçamento</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      // Número atualizado (DDI 55 + DDD 83 + Número)
+      const WHATSAPP_NUM = "5583991057887";
+
+      function openWhatsApp(message) {
+        const encodedMsg = encodeURIComponent(message);
+        const businessUrl = `whatsapp://send?phone=${WHATSAPP_NUM}&text=${encodedMsg}`;
+        const fallbackUrl = `https://wa.me/${WHATSAPP_NUM}?text=${encodedMsg}`;
+        const businessWindow = window.open(businessUrl, '_blank');
+        setTimeout(() => {
+          if (!businessWindow || businessWindow.closed || typeof businessWindow.closed === 'undefined') {
+            window.open(fallbackUrl, '_blank');
+          }
+        }, 200);
+      }
+
+      const whatsappBtn = document.getElementById('whatsappBtn');
+      if (whatsappBtn) {
+        whatsappBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const msg = "Olá! Vim pelo cartão digital da Multicar Recuperação Automotiva. Gostaria de mais informações.";
+          openWhatsApp(msg);
+        });
+      }
+
+      function maskTel(input) {
+        input.addEventListener('input', (e) => {
+          let v = e.target.value.replace(/\D/g, '').slice(0,11);
+          if (v.length > 10) v = v.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+          else if (v.length > 6) v = v.replace(/^(\d{2})(\d{4})(\d{0,4})$/, '($1) $2-$3');
+          else if (v.length > 2) v = v.replace(/^(\d{2})(\d{0,5})$/, '($1) $2');
+          else if (v.length > 0) v = v.replace(/^(\d*)$/, '($1');
+          e.target.value = v;
+        });
+      }
+
+      function maskPlaca(input) {
+        if(!input) return;
+        input.addEventListener('input', (e) => {
+          let v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0,7);
+          if (v.length > 3) v = v.replace(/^([A-Z]{3})([0-9]{4})$/, '$1-$2');
+          e.target.value = v;
+        });
+      }
+
+      document.querySelectorAll('input[id*="telefone"], input[id*="orcTelefone"]').forEach(maskTel);
+      const placaAg = document.getElementById('placa');
+      const placaOrc = document.getElementById('orcPlaca');
+      if(placaAg) maskPlaca(placaAg);
+      if(placaOrc) maskPlaca(placaOrc);
+
+      const agBtn = document.getElementById('agendamentoBtn');
+      const orcBtn = document.getElementById('orcamentoBtn');
+      const modalAg = document.getElementById('agendamentoModal');
+      const modalOrc = document.getElementById('orcamentoModal');
+      const closeBtns = document.querySelectorAll('.close-btn');
+
+      function openModal(modal) { modal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+      function closeModals() {
+        modalAg.classList.remove('active');
+        modalOrc.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if(agBtn && orcBtn) {
+        agBtn.addEventListener('click', () => openModal(modalAg));
+        orcBtn.addEventListener('click', () => openModal(modalOrc));
+      }
+      closeBtns.forEach(btn => btn.addEventListener('click', closeModals));
+      window.addEventListener('click', (e) => {
+        if (e.target === modalAg || e.target === modalOrc) closeModals();
+      });
+
+      // AGENDAMENTO
+      const agForm = document.getElementById('agendamentoForm');
+      if(agForm) {
+        agForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nome = document.getElementById('nome').value;
+          const telefone = document.getElementById('telefone').value;
+          const veiculo = document.getElementById('veiculo').value;
+          const placa = document.getElementById('placa').value;
+          const data = document.getElementById('data').value;
+          const hora = document.getElementById('hora').value;
+          const servico = document.getElementById('servicos').value;
+          const obs = document.getElementById('observacoes').value;
+          
+          const dataFormatada = data.split('-').reverse().join('/');
+          
+          const msg = `🛠️ *NOVO AGENDAMENTO - MULTICAR RECUPERAÇÃO AUTOMOTIVA* 🛠️
+
+📋 *Cliente:* ${nome.toUpperCase()}
+📞 *Telefone:* ${telefone}
+🚗 *Veículo:* ${veiculo}
+🔢 *Placa:* ${placa}
+📅 *Data:* ${dataFormatada}
+⏰ *Hora:* ${hora}
+🔧 *Serviço:* ${servico}
+📝 *Observações:* ${obs || "Nenhuma"}
+
+✨ *Enviado pelo Cartão Digital - Multicar* ✨`;
+          
+          openWhatsApp(msg);
+          closeModals();
+          e.target.reset();
+        });
+      }
+
+      // ORÇAMENTO
+      const orcForm = document.getElementById('orcamentoForm');
+      if(orcForm) {
+        orcForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nome = document.getElementById('orcNome').value;
+          const telefone = document.getElementById('orcTelefone').value;
+          const veiculo = document.getElementById('orcVeiculo').value;
+          const placa = document.getElementById('orcPlaca').value;
+          const problema = document.getElementById('problema').value;
+          
+          const msg = `💰 *SOLICITAÇÃO DE ORÇAMENTO - MULTICAR* 💰
+
+📋 *Nome:* ${nome.toUpperCase()}
+📞 *Telefone:* ${telefone}
+🚗 *Veículo:* ${veiculo}${placa ? `\n🔢 *Placa:* ${placa}` : ''}
+🔧 *Serviço/Peças:* ${problema}
+
+📌 *Aguardando retorno via WhatsApp*
+
+✨ *Enviado pelo Cartão Digital - Multicar* ✨`;
+          
+          openWhatsApp(msg);
+          closeModals();
+          e.target.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
